@@ -1,0 +1,79 @@
+.featured-collections__header {
+  opacity: 0;
+  transform: translateY(14px);
+}
+
+.featured-collections__header p {
+  opacity: 0;
+  transform: translateY(8px);
+}
+
+.featured-collections--entered .featured-collections__header {
+  opacity: 1;
+  transform: translateY(0);
+  transition:
+    opacity 550ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 550ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.featured-collections--entered .featured-collections__header p {
+  opacity: 1;
+  transform: translateY(0);
+  transition:
+    opacity 450ms cubic-bezier(0.22, 1, 0.36, 1) 80ms,
+    transform 450ms cubic-bezier(0.22, 1, 0.36, 1) 80ms;
+}
+
+.featured-collections__card--revealed {
+  animation: featured-collection-card-enter 650ms
+    cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.featured-collections__card--revealed:nth-child(1) {
+  animation-delay: 40ms;
+}
+
+.featured-collections__card--revealed:nth-child(2) {
+  animation-delay: 100ms;
+}
+
+.featured-collections__card--revealed:nth-child(3) {
+  animation-delay: 160ms;
+}
+
+.featured-collections__card--revealed:nth-child(4) {
+  animation-delay: 220ms;
+}
+
+.featured-collections__card--revealed:nth-child(5) {
+  animation-delay: 280ms;
+}
+
+@keyframes featured-collection-card-enter {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .featured-collections__header,
+  .featured-collections__header p {
+    opacity: 1;
+    transform: none;
+  }
+
+  .featured-collections--entered .featured-collections__header,
+  .featured-collections--entered .featured-collections__header p {
+    transition: none;
+  }
+
+  .featured-collections__card--revealed {
+    animation: none;
+  }
+}
