@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 720" role="img" aria-labelledby="title desc">
+  <title id="title">ZAYRA — Style That Speaks</title>
+  <desc id="desc">Elegant fashion logo with a gold ribbon Z monogram, sparkle, wordmark and tagline.</desc>
+  <defs>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#F4D8A0"/>
+      <stop offset=".48" stop-color="#C89A52"/>
+      <stop offset="1" stop-color="#9D6D2F"/>
+    </linearGradient>
+  </defs>
+  <!-- Z-inspired ribbon monogram -->
+  <path d="M300 150 H700 L615 238 H430 L700 350 L310 485 L390 396 H570 L300 285 L690 150"
+        fill="none" stroke="url(#gold)" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M310 150 H690 L570 260 M690 350 L330 485 M430 238 L700 350"
+        fill="none" stroke="#F1D6A2" stroke-width="3" opacity=".62" stroke-linecap="round"/>
+  <!-- small sparkle -->
+  <path d="M770 198 C778 229 789 240 820 248 C789 256 778 267 770 298 C762 267 751 256 720 248 C751 240 762 229 770 198Z" fill="url(#gold)"/>
+  <circle cx="835" cy="305" r="4" fill="#C89A52"/>
+  <!-- wordmark -->
+  <text x="500" y="570" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="112" letter-spacing="24" fill="#202020">ZAYRA</text>
+  <!-- tagline rule and tagline -->
+  <g fill="url(#gold)">
+    <rect x="180" y="625" width="120" height="3"/>
+    <rect x="700" y="625" width="120" height="3"/>
+  </g>
+  <text x="500" y="638" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="25" letter-spacing="11" fill="#6B5437">STYLE THAT SPEAKS.</text>
+</svg>
