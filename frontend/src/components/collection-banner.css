@@ -1,0 +1,55 @@
+.collection-banner--ready .collection-banner__frame {
+  animation: collection-banner-enter 750ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.collection-banner--ready .collection-banner__image {
+  animation: collection-banner-image-settle 1000ms
+    cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.collection-banner--ready .collection-banner__content {
+  animation: collection-banner-content-enter 600ms
+    cubic-bezier(0.22, 1, 0.36, 1) 140ms both;
+}
+
+@keyframes collection-banner-enter {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes collection-banner-image-settle {
+  from {
+    transform: scale(1.025);
+  }
+
+  to {
+    transform: scale(1);
+  }
+}
+
+@keyframes collection-banner-content-enter {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .collection-banner--ready .collection-banner__frame,
+  .collection-banner--ready .collection-banner__image,
+  .collection-banner--ready .collection-banner__content {
+    animation: none;
+  }
+}
