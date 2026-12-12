@@ -1,0 +1,85 @@
+.product-section__header {
+  opacity: 0;
+  transform: translateY(14px);
+}
+
+.product-section__header p {
+  opacity: 0;
+  transform: translateY(8px);
+}
+
+.product-section--entered .product-section__header {
+  opacity: 1;
+  transform: translateY(0);
+  transition:
+    opacity 550ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 550ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.product-section--entered .product-section__header p {
+  opacity: 1;
+  transform: translateY(0);
+  transition:
+    opacity 450ms cubic-bezier(0.22, 1, 0.36, 1) 80ms,
+    transform 450ms cubic-bezier(0.22, 1, 0.36, 1) 80ms;
+}
+
+.product-section--entered .product-section__card {
+  animation: product-card-enter 600ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.product-section--entered .product-section__card:nth-child(1) {
+  animation-delay: 40ms;
+}
+
+.product-section--entered .product-section__card:nth-child(2) {
+  animation-delay: 100ms;
+}
+
+.product-section--entered .product-section__card:nth-child(3) {
+  animation-delay: 160ms;
+}
+
+.product-section--entered .product-section__card:nth-child(4) {
+  animation-delay: 220ms;
+}
+
+.product-section--entered .product-section__card:nth-child(5) {
+  animation-delay: 280ms;
+}
+
+.product-section--entered .product-section__card:nth-child(6) {
+  animation-delay: 340ms;
+}
+
+@keyframes product-card-enter {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .product-section__header,
+  .product-section--entered .product-section__header {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  .product-section__header p,
+  .product-section--entered .product-section__header p {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  .product-section--entered .product-section__card {
+    animation: none;
+  }
+}
