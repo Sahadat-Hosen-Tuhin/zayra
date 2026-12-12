@@ -1,0 +1,248 @@
+.hero-section__shimmer-overlay {
+  position: absolute;
+  z-index: 2;
+  inset: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+  padding: 0 clamp(20px, 2.75vw, 40px);
+  pointer-events: none;
+}
+
+.hero-section__copy--shimmer {
+  gap: 0;
+}
+
+.hero-shimmer-block {
+  display: block;
+  background: linear-gradient(100deg, #ececec 20%, #f8f8f8 45%, #ececec 70%);
+  background-size: 220% 100%;
+  animation: hero-section-shimmer 1.4s ease-in-out infinite;
+}
+
+.hero-shimmer-heading {
+  display: grid;
+  width: 100%;
+  max-width: 560px;
+  gap: 13px;
+}
+
+.hero-shimmer-title-line {
+  height: clamp(42px, 4.2vw, 56px);
+  border-radius: 12px;
+}
+
+.hero-shimmer-title-line--one {
+  width: 91%;
+}
+
+.hero-shimmer-title-line--two {
+  width: 76%;
+}
+
+.hero-shimmer-title-line--three {
+  width: 48%;
+}
+
+.hero-shimmer-title-line--four {
+  display: none;
+}
+
+.hero-shimmer-description {
+  display: grid;
+  width: 100%;
+  max-width: 480px;
+  gap: 8px;
+  margin-top: 23px;
+}
+
+.hero-shimmer-description-line {
+  height: 10px;
+  border-radius: 999px;
+}
+
+.hero-shimmer-description-line--one {
+  width: 100%;
+}
+
+.hero-shimmer-description-line--two {
+  width: 72%;
+}
+
+.hero-shimmer-cta {
+  display: flex;
+  gap: 2px;
+  margin-top: 37px;
+}
+
+.hero-shimmer-cta-label {
+  width: 153px;
+  height: 46px;
+  border-radius: 999px;
+}
+
+.hero-shimmer-cta-icon {
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+}
+
+.hero-section__reviews--shimmer {
+  padding-top: 20px;
+}
+
+.hero-shimmer-review-copy {
+  display: grid;
+  width: min(265px, 100%);
+  gap: 8px;
+}
+
+.hero-shimmer-review-title {
+  width: 154px;
+  height: 28px;
+  margin-bottom: 4px;
+  border-radius: 8px;
+}
+
+.hero-shimmer-review-line {
+  width: 100%;
+  height: 8px;
+  border-radius: 999px;
+}
+
+.hero-shimmer-review-line--short {
+  width: 76%;
+}
+
+.hero-shimmer-avatars {
+  display: flex;
+  flex: 0 0 auto;
+  padding-bottom: 4px;
+}
+
+.hero-shimmer-avatar {
+  width: 43px;
+  height: 43px;
+  margin-left: -7px;
+  border: 2px solid #fff;
+  border-radius: 50%;
+}
+
+.hero-shimmer-avatar:first-child {
+  margin-left: 0;
+}
+
+.hero-section__image--shimmer {
+  background: linear-gradient(100deg, #e6e3e1 20%, #f4f1ef 45%, #e6e3e1 70%);
+  background-size: 220% 100%;
+  animation: hero-section-shimmer 1.4s ease-in-out infinite;
+}
+
+@keyframes hero-section-shimmer {
+  to {
+    background-position-x: -220%;
+  }
+}
+
+@media (max-width: 900px) {
+  .hero-section__shimmer-overlay {
+    gap: 14px;
+  }
+
+  .hero-section__reviews--shimmer {
+    padding-right: 0;
+    padding-left: 0;
+  }
+
+  .hero-shimmer-avatar {
+    width: 36px;
+    height: 36px;
+  }
+}
+
+@media (max-width: 640px) {
+  .hero-section__shimmer-overlay {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 14px;
+    padding: 0 16px;
+  }
+
+  .hero-section__copy--shimmer {
+    min-height: 480px;
+    padding: 28px 24px 24px;
+    border-radius: 28px;
+  }
+
+  .hero-shimmer-heading {
+    gap: 12px;
+  }
+
+  .hero-shimmer-title-line {
+    height: 43px;
+  }
+
+  .hero-shimmer-title-line--one {
+    width: 92%;
+  }
+
+  .hero-shimmer-title-line--two {
+    width: 83%;
+  }
+
+  .hero-shimmer-title-line--three {
+    width: 64%;
+  }
+
+  .hero-shimmer-title-line--four {
+    display: block;
+    width: 44%;
+  }
+
+  .hero-shimmer-description {
+    gap: 7px;
+    margin-top: 18px;
+  }
+
+  .hero-shimmer-cta {
+    margin-top: 26px;
+  }
+
+  .hero-shimmer-cta-label,
+  .hero-shimmer-cta-icon {
+    height: 42px;
+  }
+
+  .hero-shimmer-cta-label {
+    width: 139px;
+  }
+
+  .hero-shimmer-cta-icon {
+    width: 42px;
+  }
+
+  .hero-section__reviews--shimmer {
+    padding-top: 30px;
+  }
+
+  .hero-shimmer-avatars {
+    align-self: flex-end;
+  }
+
+  .hero-shimmer-avatar {
+    width: 32px;
+    height: 32px;
+    margin-left: -9px;
+  }
+
+  .hero-section__image--shimmer {
+    aspect-ratio: 1 / 1;
+    border-radius: 28px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-shimmer-block,
+  .hero-section__image--shimmer {
+    animation: none;
+  }
+}
