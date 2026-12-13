@@ -117,6 +117,63 @@ do not execute JavaScript will see the generic metadata from `index.html`;
 server rendering or prerendering would be needed for universal per-product
 social previews.
 
+## Production deployment
+
+The current production services are:
+
+| Service | Provider | URL |
+| --- | --- | --- |
+| Frontend | Vercel | `https://zayra-iota.vercel.app` |
+| Backend API | Render | `https://zayra-nvrn.onrender.com` |
+
+### Render backend settings
+
+Use the following service settings:
+
+| Setting | Value |
+| --- | --- |
+| Root Directory | `backend` |
+| Build Command | `npm ci && npm run build` |
+| Start Command | `npm start` |
+| Health Check Path | `/api/health` |
+
+Configure these Render environment variables:
+
+```dotenv
+NODE_ENV=production
+FRONTEND_URL=https://zayra-iota.vercel.app
+MONGODB_URI=your-mongodb-atlas-uri
+ADMIN_EMAIL=your-admin-email
+ADMIN_PASSWORD=your-admin-password
+JWT_SECRET=your-random-secret-at-least-32-characters
+CLOUDINARY_CLOUD_NAME=your-cloudinary-cloud-name
+CLOUDINARY_API_KEY=your-cloudinary-api-key
+CLOUDINARY_API_SECRET=your-cloudinary-api-secret
+```
+
+Do not commit the real values or the `backend/.env` file. Render provides
+`PORT` automatically, so no `PORT` environment variable is required.
+
+The deployed backend health endpoint is:
+
+```text
+https://zayra-nvrn.onrender.com/api/health
+```
+
+### Vercel frontend settings
+
+Configure these Vercel environment variables for Production:
+
+```dotenv
+VITE_API_BASE_URL=https://zayra-nvrn.onrender.com/api
+VITE_SITE_URL=https://zayra-iota.vercel.app
+```
+
+Redeploy the frontend after changing environment variables. Keep the origins
+without a trailing `/` in `FRONTEND_URL`, `VITE_SITE_URL`, and
+`VITE_API_BASE_URL`. The backend CORS configuration accepts requests only from
+the exact origin configured in `FRONTEND_URL`.
+
 ## Admin Features
 
 - Sign in with `ADMIN_EMAIL` and `ADMIN_PASSWORD`.
