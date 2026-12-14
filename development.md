@@ -52,6 +52,13 @@ The landing page is composed in layers:
   and care information. The details column stays sticky beside the gallery on
   desktop, and `YouMayLikeSection.tsx` shows up to three other active products.
   Product links use the public products API.
+- `frontend/src/pages/ProductsPage.tsx` owns the public `/products` storefront
+  catalog. It provides search, audience-section and sale/new-arrival filters,
+  sorting, loading/error/empty states, and responsive product cards. The catalog
+  search bar shows live product suggestions after a short debounce; choosing a
+  suggestion searches for that product name and updates the URL query state.
+- `frontend/src/App.tsx` mounts `/products` alongside `/product/:slug`; both routes
+  share the public product API and the existing Header/Footer shell.
 - `frontend/src/components/hero-section.css` contains the hero layout and its
   scoped entrance keyframes. Use Tailwind for ordinary component styling; keep
   CSS files scoped to a component when keyframes or motion preferences need them.
@@ -59,7 +66,10 @@ The landing page is composed in layers:
   respective shared site sections. The header uses a centered text wordmark,
   utility links, a retained search/category row, and a menu drawer that reuses
   the footer's navigation and social-link data from
-  `frontend/src/lib/site-navigation.ts`.
+  `frontend/src/lib/site-navigation.ts`. The category/navigation row includes a
+  direct `Products` entry and links section/tag pages to `/products` URL query
+  parameters. Footer menu entries for Men, Women, Children, and Popular use the
+  same `/products` routing.
 
 ## Current hero implementation
 
@@ -195,6 +205,13 @@ behavior inside the section component; do not add a page-wide loading overlay.
   without exposing admin-only cost data, including up to three recommendations
   excluding the current product. New and edited products use a name-and-SKU
   slug; legacy products without one use a `product-<id>` fallback.
+- The public `/api/products` catalog endpoint returns all active products and
+  supports `q`, `section`, `type`, `tag`, and `sort` query parameters. Search
+  matches product name, brand, or type without case sensitivity; section/type
+  filters use exact stored values; `tag` supports `sale` and `new-arrival`.
+  Sorting supports newest, oldest, ascending/descending price, and name order.
+  `/api/products/latest` remains the landing-page endpoint and limits results to
+  six newest active products.
 - `backend/src/services/cloudinary-image.service.ts` uploads images server-side
   and requests Cloudinary's automatic delivery format and quality. MongoDB
   stores the admin profile and product metadata; the browser never receives
