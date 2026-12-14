@@ -2,8 +2,9 @@
 
 Zayra is a fashion e-commerce project with a React storefront and an Express API.
 The storefront includes a landing page with hero, category, product, and
-collection sections, plus a public About page. The admin area supports
-sign-in, profile setup, and product creation with MongoDB and Cloudinary.
+collection sections, public About/help/company/blog pages, a searchable
+`/products` catalog, individual product pages, and an admin area for profiles,
+products, and blog posts using MongoDB and Cloudinary.
 
 ## Tech Stack
 
@@ -75,8 +76,12 @@ npm run dev
 ```
 
 Open the Vite URL shown in the terminal (normally `http://localhost:5173`).
-Visit `/about-us` to read about the brand, `/faq` for storefront questions,
-`/contact` to send a message, or `/privacy-policy` to review data practices.
+Visit `/products` for the storefront catalog, `/about-us` to read about the brand,
+`/faq` for storefront questions, `/contact` to send a message, or
+`/privacy-policy` to review data practices.
+The `/products` page supports URL-based section/tag filters, sorting, search,
+and live product suggestions. Select a suggested product to search for that
+product name and update the catalog results.
 The Help Center, Support Team, and Community pages are available from the
 header menu and footer. Company, Leadership, Press, and Careers pages are also
 available from the footer.
@@ -222,14 +227,19 @@ content, and draft/published status, plus an optional `coverImage` file.
 Published posts are available at `/blog/:slug`; only published articles are
 returned by `GET /api/blogs` and included in the sitemap.
 
-The public storefront endpoint `GET /api/products/latest` returns up to six
-recently added active products for the landing-page product section. Selecting
-a product opens `/product/:slug`, which loads its public details from
-`GET /api/products/:slug`. New and edited products receive a URL-safe slug from
-their name and SKU; older products without a slug remain available using a
-`product-<id>` fallback. The detail page also loads up to three suggestions
-from `GET /api/products/:slug/recommended`. Products saved as drafts are only
-visible in the admin area.
+The public storefront endpoint `GET /api/products` lists active products and
+supports `q`, `section`, `type`, `tag`, and `sort` query parameters. It powers
+the `/products` catalog, including search and live suggestions. `tag` accepts
+`new-arrival` or `sale`, while `sort` accepts `newest`, `oldest`, `price-low`,
+`price-high`, or `name`.
+
+`GET /api/products/latest` returns up to six recently added active products for
+the landing-page product section. Selecting a product opens `/product/:slug`,
+which loads its public details from `GET /api/products/:slug`. New and edited
+products receive a URL-safe slug from their name and SKU; older products without
+a slug remain available using a `product-<id>` fallback. The detail page also
+loads up to three suggestions from `GET /api/products/:slug/recommended`.
+Products saved as drafts are only visible in the admin area.
 
 ## Useful Commands
 
