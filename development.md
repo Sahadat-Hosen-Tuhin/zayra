@@ -75,7 +75,8 @@ The landing page is composed in layers:
 
 The hero follows the supplied desktop reference: a text and review card beside a
 rounded fashion image, with the headline, supporting copy, shop action, and review
-count. It uses `frontend/src/assets/hero-section-image.webp` as its image.
+count. The Shop Now action navigates to `/products`. It uses
+`frontend/src/assets/hero-section-image.webp` as its image.
 
 The section uses semantic HTML (`main`, `section`, headings, and a labelled image)
 for a clear document structure. CSS Grid creates the two-column desktop layout;

@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { ArrowUpRight } from 'lucide-react'
+import { Link } from 'react-router-dom'
 import heroImage from '../assets/hero-section-image.webp'
 import HeroSecShimmerUI from './hero-sec-shimmer-ui'
 import './hero-section.css'
@@ -28,12 +29,12 @@ export default function HeroSection() {
           exclusive collections with premium designs, just for you!
         </p>
 
-        <a className="hero-section__cta" href="#shop">
+        <Link className="hero-section__cta" to="/products">
           <span>Shop Now</span>
           <span className="hero-section__cta-icon" aria-hidden="true">
             <ArrowUpRight size={22} strokeWidth={1.8} />
           </span>
-        </a>
+        </Link>
 
         <div className="hero-section__reviews">
           <div className="hero-section__review-copy">
