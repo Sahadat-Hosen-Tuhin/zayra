@@ -12,6 +12,7 @@ import {
 
 const topLinks = ['About Us', 'Contact', 'Blog', 'FAQ']
 const categoryLinks = [
+  'Products',
   'Clothing',
   'New Arrivals',
   'Sales',
@@ -127,17 +128,28 @@ export default function Header() {
             className="flex h-full min-w-0 flex-1 items-center justify-between gap-2 overflow-x-auto"
           >
             {categoryLinks.map((link) => (
-              <a
+              <Link
                 className={`flex h-[38px] shrink-0 items-center justify-center rounded-full bg-white px-3 text-[11px] font-medium hover:text-black lg:px-4 lg:text-[13px] ${
-                  link === 'Clothing'
+                  link === 'Clothing' || link === 'Products'
                     ? 'min-w-[112px] justify-between lg:min-w-[136px]'
                     : ''
                 }`}
-                href="#"
                 key={link}
+                onClick={closeMenu}
+                to={
+                  link === 'Products'
+                    ? '/products'
+                    : link === 'Sales'
+                      ? '/products?tag=sale'
+                      : link === 'New Arrivals'
+                        ? '/products?tag=new-arrival'
+                        : link === 'Men' || link === 'Women' || link === "Kid's"
+                          ? `/products?section=${encodeURIComponent(link === "Kid's" ? 'Kids' : link)}`
+                          : '/products'
+                }
               >
                 {link}
-                {link === 'Clothing' && (
+                {(link === 'Clothing' || link === 'Products') && (
                   <svg
                     aria-hidden="true"
                     className="ml-2 h-[14px] w-[14px]"
@@ -153,7 +165,7 @@ export default function Header() {
                     />
                   </svg>
                 )}
-              </a>
+              </Link>
             ))}
           </nav>
         </div>

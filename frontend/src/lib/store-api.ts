@@ -7,6 +7,10 @@ export interface StoreProduct {
   _id: string
   slug: string
   name: string
+  brand?: string
+  sections?: string[]
+  type?: string
+  category?: string
   price: number
   salePrice: number | null
   saleStartsAt: string | null

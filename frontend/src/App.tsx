@@ -14,6 +14,7 @@ import PressPage from './pages/PressPage'
 import ProductPage from './pages/ProductPage'
 import PrivacyPolicyPage from './pages/PrivacyPolicyPage'
 import SupportTeamPage from './pages/SupportTeamPage'
+import ProductsPage from './pages/ProductsPage'
 
 const BlogPage = lazy(() => import('./pages/BlogPage'))
 const BlogPostPage = lazy(() => import('./pages/BlogPostPage'))
@@ -77,6 +78,7 @@ function App() {
         <Route path="/community" element={<CommunityPage />} />
         <Route path="/contact" element={<ContactPage />} />
         <Route path="/faq" element={<FAQPage />} />
+        <Route path="/products" element={<ProductsPage />} />
         <Route path="/product/:slug" element={<ProductPage />} />
         <Route path="/privacy-policy" element={<PrivacyPolicyPage />} />
         <Route

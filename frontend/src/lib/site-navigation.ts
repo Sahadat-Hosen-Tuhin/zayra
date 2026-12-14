@@ -29,6 +29,10 @@ export const footerLinkRoutes: Record<string, string> = {
   'About Zayra': '/about-us',
   Contact: '/contact',
   'News & Blogs': '/blog',
+  Men: '/products?section=Men',
+  Women: '/products?section=Women',
+  Children: '/products?section=Kids',
+  Popular: '/products',
 }
 
 export const socialLinks = [

@@ -16,6 +16,10 @@
 - `npm start` runs the compiled API.
 
 The API health endpoint is `GET /api/health`.
+`GET /api/products` lists active products for the public `/products` catalog.
+It accepts `q` for case-insensitive name, brand, and type search, `section` and
+`type` for exact filters, `tag` for `new-arrival` or `sale`, and `sort` with
+`newest`, `oldest`, `price-low`, `price-high`, or `name` values.
 The public storefront endpoint `GET /api/products/latest` returns up to six
 recent active products and excludes admin-only cost data.
 `GET /api/products/:slug` returns public details for one active product. New
